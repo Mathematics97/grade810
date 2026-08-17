@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8: The Percentage Order Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    background: #f4f3ef;
+    color: #222;
+    margin: 0;
+    padding: 24px 12px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #cfcdc4;
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0 0 4px 0;
+    color: #1c3d4f;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: #4a4a45;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .gate-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+  .gate-row label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .gate-row input {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 15px;
+    font-family: "Times New Roman", Times, serif;
+    border: 1px solid #b7b5ab;
+    border-radius: 4px;
+  }
+  .gate-field { flex: 1; min-width: 180px; }
+  button {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    padding: 10px 22px;
+    background: #2c5f7c;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover { background: #234c64; }
+  button.secondary {
+    background: #ffffff;
+    color: #2c5f7c;
+    border: 1px solid #2c5f7c;
+  }
+  button.secondary:hover { background: #eef4f7; }
+  button:disabled {
+    background: #b7b5ab;
+    cursor: not-allowed;
+  }
+  #startBtn { margin-top: 6px; }
+  .progress-wrap {
+    background: #e5e3da;
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    background: #2c5f7c;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 13px;
+    color: #555;
+    text-align: right;
+    margin-bottom: 18px;
+  }
+  .subtopic-label {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: #eef2f0;
+    color: #2c5f7c;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .qnum {
+    font-weight: bold;
+    color: #1c3d4f;
+  }
+  .qtext {
+    font-size: 17px;
+    margin: 10px 0 20px 0;
+  }
+  .answer-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .answer-row input {
+    width: 160px;
+    padding: 9px 10px;
+    font-size: 16px;
+    font-family: "Times New Roman", Times, serif;
+    border: 1px solid #b7b5ab;
+    border-radius: 4px;
+  }
+  .feedback {
+    font-weight: bold;
+    margin: 6px 0 14px 0;
+    min-height: 20px;
+  }
+  .feedback.correct { color: #2e7d4f; }
+  .feedback.incorrect { color: #b3452c; }
+  .error-msg {
+    color: #b3452c;
+    font-size: 13px;
+    margin: -8px 0 12px 0;
+  }
+  .reveal-box {
+    background: #f8f7f3;
+    border-left: 3px solid #2c5f7c;
+    padding: 12px 16px;
+    margin: 10px 0 16px 0;
+    font-size: 15px;
+    display: none;
+  }
+  .reveal-box.shown { display: block; }
+  .reveal-box p { margin: 6px 0; }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .hidden { display: none; }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .summary-table th, .summary-table td {
+    border: 1px solid #cfcdc4;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .summary-table th {
+    background: #eef2f0;
+    color: #1c3d4f;
+  }
+  .final-score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1c3d4f;
+    margin: 10px 0;
+  }
+  .reflection {
+    background: #f8f7f3;
+    border-left: 3px solid #2c5f7c;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .name-tag {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="card" id="gateCard">
+    <h1>Grade 8: The Percentage Order Lab</h1>
+    <div class="subtitle">Ten questions on successive percentage change. Watch closely: does the order of the two changes ever affect your final answer?</div>
+    <div class="gate-row">
+      <div class="gate-field">
+        <label for="studentName">Name</label>
+        <input type="text" id="studentName" placeholder="Your full name">
+      </div>
+      <div class="gate-field">
+        <label for="studentClass">Class</label>
+        <input type="text" id="studentClass" placeholder="e.g. 8B">
+      </div>
+    </div>
+    <div class="error-msg hidden" id="gateError">Enter your name and class before you start.</div>
+    <button id="startBtn">Start the lab</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="name-tag" id="nameTag"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-label" id="progressLabel">Question 1 of 10</div>
+
+    <div class="subtopic-label" id="subtopicLabel"></div>
+    <div class="qtext"><span class="qnum" id="qnum"></span> <span id="qtext"></span></div>
+
+    <div class="answer-row">
+      <input type="text" id="answerInput" placeholder="Your answer">
+      <button id="checkBtn">Check answer</button>
+    </div>
+    <div class="error-msg hidden" id="answerError">Enter an answer first.</div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="btn-row">
+      <button class="secondary" id="hintBtn">Show hint</button>
+      <button class="secondary" id="solutionBtn">Show worked solution</button>
+      <button id="nextBtn" class="hidden">Next question</button>
+    </div>
+
+    <div class="reveal-box" id="hintBox"></div>
+    <div class="reveal-box" id="solutionBox"></div>
+  </div>
+
+  <div class="card hidden" id="resultsCard">
+    <h1>Lab complete</h1>
+    <div class="name-tag" id="resultsNameTag"></div>
+    <div class="final-score" id="finalScore"></div>
+    <table class="summary-table">
+      <thead><tr><th>Sub-topic</th><th>Score</th></tr></thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+    <div class="reflection">
+      <p><strong>Look back at questions 5 and 8, 6 and 9, 7 and 10.</strong> In each pair, the same two percentages were applied, just in reverse order. What did you notice about the final answers? Why do you think that happens, even though the amount changes at each step along the way are different?</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const sections = [
+  {
+    name: "Two successive percentage increases",
+    questions: [
+      {
+        text: "A shop increases the price of a jacket by 20 percent. It then increases the new price by a further 10 percent. If the original price was $150, find the final price.",
+        answer: 198,
+        hint: "What single number do you multiply by for a 20 percent increase? Apply that first, then repeat the idea for the 10 percent increase on the new price.",
+        solution: [
+          "Increase of 20 percent means multiplying by 1.20.",
+          "150 &times; 1.20 = $180 after the first increase.",
+          "Increase of 10 percent means multiplying by 1.10.",
+          "180 &times; 1.10 = $198 after the second increase.",
+          "Final price = <strong>$198</strong>."
+        ]
+      },
+      {
+        text: "Srini invests $2000 in a fund. In the first year it grows by 15 percent. In the second year it grows by a further 8 percent. Find the value of the investment after two years.",
+        answer: 2484,
+        hint: "Convert each growth rate into a multiplier. What do you multiply by for a 15 percent increase, and what do you then multiply the new amount by for an 8 percent increase?",
+        solution: [
+          "Growth of 15 percent means multiplying by 1.15.",
+          "2000 &times; 1.15 = $2300 after year one.",
+          "Growth of 8 percent means multiplying by 1.08.",
+          "2300 &times; 1.08 = $2484 after year two.",
+          "Value after two years = <strong>$2484</strong>."
+        ]
+      }
+    ]
+  },
+  {
+    name: "Two successive percentage decreases",
+    questions: [
+      {
+        text: "A laptop priced at $800 is reduced by 25 percent in a sale. The reduced price is then reduced by a further 10 percent in a clearance sale. Find the final price.",
+        answer: 540,
+        hint: "What multiplier represents a 25 percent decrease? Use it on the original price first, then apply the second decrease to the price you get, not to $800 again.",
+        solution: [
+          "Decrease of 25 percent means multiplying by 0.75.",
+          "800 &times; 0.75 = $600 after the first reduction.",
+          "Decrease of 10 percent means multiplying by 0.90.",
+          "600 &times; 0.90 = $540 after the second reduction.",
+          "Final price = <strong>$540</strong>."
+        ]
+      },
+      {
+        text: "The population of a town was 12500. It fell by 12 percent in one year, then fell by a further 5 percent in the next year. Find the population after two years, to the nearest whole number.",
+        answer: 10450,
+        hint: "The second fall of 5 percent applies to the population after the first fall, not to the original 12500. Work out the population after year one before you touch year two.",
+        solution: [
+          "Fall of 12 percent means multiplying by 0.88.",
+          "12500 &times; 0.88 = 11000 after year one.",
+          "Fall of 5 percent means multiplying by 0.95.",
+          "11000 &times; 0.95 = 10450 after year two.",
+          "Population after two years = <strong>10450</strong>."
+        ]
+      }
+    ]
+  },
+  {
+    name: "Increase then decrease",
+    questions: [
+      {
+        text: "The price of a textbook is $60. The price is increased by 30 percent, and the new price is then decreased by 30 percent. Find the final price.",
+        answer: 54.6,
+        hint: "Find the multiplier for a 30 percent increase, then the multiplier for a 30 percent decrease. Multiply the original price by both, in order. Will the two 30 percent changes cancel out exactly?",
+        solution: [
+          "Increase of 30 percent means multiplying by 1.30.",
+          "60 &times; 1.30 = $78 after the increase.",
+          "Decrease of 30 percent means multiplying by 0.70.",
+          "78 &times; 0.70 = $54.60 after the decrease.",
+          "Final price = <strong>$54.60</strong>, which is less than the original $60. A percentage increase followed by the same percentage decrease never returns you to the starting value, because the decrease is taken from a larger amount than the increase was added to."
+        ]
+      },
+      {
+        text: "A shopkeeper marks up the price of a phone by 40 percent, then offers a discount of 40 percent on the marked up price during a sale. If the original price was $250, find the sale price.",
+        answer: 210,
+        hint: "Work out the marked up price first. The 40 percent discount is then taken from that marked up price, which is larger than $250.",
+        solution: [
+          "Markup of 40 percent means multiplying by 1.40.",
+          "250 &times; 1.40 = $350 marked up price.",
+          "Discount of 40 percent means multiplying by 0.60.",
+          "350 &times; 0.60 = $210 sale price.",
+          "Sale price = <strong>$210</strong>, not the original $250, since the discount is 40 percent of a bigger amount than the markup was added to."
+        ]
+      },
+      {
+        text: "A monthly salary of $4000 is raised by 25 percent. The new salary is then cut by 25 percent the following month. Find the salary after the cut.",
+        answer: 3750,
+        hint: "Find the salary after the 25 percent raise first. That raised amount becomes the base for the 25 percent cut.",
+        solution: [
+          "Raise of 25 percent means multiplying by 1.25.",
+          "4000 &times; 1.25 = $5000 after the raise.",
+          "Cut of 25 percent means multiplying by 0.75.",
+          "5000 &times; 0.75 = $3750 after the cut.",
+          "Salary after the cut = <strong>$3750</strong>."
+        ]
+      }
+    ]
+  },
+  {
+    name: "Decrease then increase",
+    questions: [
+      {
+        text: "The price of the same textbook, $60, is now first decreased by 30 percent, and the new price is then increased by 30 percent. Find the final price, and compare it with question 5.",
+        answer: 54.6,
+        hint: "Find the multiplier for a 30 percent decrease, then the multiplier for a 30 percent increase. Compare your final multiplier here with the one in question 5. Are they the same two numbers, just multiplied in a different order?",
+        solution: [
+          "Decrease of 30 percent means multiplying by 0.70.",
+          "60 &times; 0.70 = $42 after the decrease.",
+          "Increase of 30 percent means multiplying by 1.30.",
+          "42 &times; 1.30 = $54.60 after the increase.",
+          "Final price = <strong>$54.60</strong>, the same final answer as question 5, even though the amounts along the way were different. Multiplying by 0.70 then 1.30 gives the same result as multiplying by 1.30 then 0.70, since multiplication can be done in any order."
+        ]
+      },
+      {
+        text: "The same phone, originally $250, is now first discounted by 40 percent, and the discounted price is then marked up by 40 percent. Find the final price, and compare it with question 6.",
+        answer: 210,
+        hint: "Reverse the order from question 6: apply the 40 percent decrease first this time, then the 40 percent increase. What do you expect the final multiplier to be?",
+        solution: [
+          "Discount of 40 percent means multiplying by 0.60.",
+          "250 &times; 0.60 = $150 after the discount.",
+          "Markup of 40 percent means multiplying by 1.40.",
+          "150 &times; 1.40 = $210 after the markup.",
+          "Final price = <strong>$210</strong>, exactly the same as question 6. Reversing the order of the two percentage changes did not change the final answer."
+        ]
+      },
+      {
+        text: "The same $4000 monthly salary is now first cut by 25 percent, and the reduced salary is then raised by 25 percent the following month. Find the salary after the raise, and compare it with question 7.",
+        answer: 3750,
+        hint: "Compare this to question 7. There, the raise came first and the cut came second. Here, the cut comes first. What do you notice about the final answer compared to question 7?",
+        solution: [
+          "Cut of 25 percent means multiplying by 0.75.",
+          "4000 &times; 0.75 = $3000 after the cut.",
+          "Raise of 25 percent means multiplying by 1.25.",
+          "3000 &times; 1.25 = $3750 after the raise.",
+          "Salary after the raise = <strong>$3750</strong>, the same as question 7. Changing the order of a percentage increase and decrease changes what happens in between, but not the final result, because the final amount is always the original value multiplied by both multipliers, and multiplication order does not matter."
+        ]
+      }
+    ]
+  }
+];
+
+let flatQuestions = [];
+sections.forEach(sec => {
+  sec.questions.forEach(q => {
+    flatQuestions.push({ ...q, subtopic: sec.name });
+  });
+});
+
+let currentIndex = 0;
+let studentName = "";
+let studentClass = "";
+let answered = new Array(flatQuestions.length).fill(false);
+let correct = new Array(flatQuestions.length).fill(false);
+
+const gateCard = document.getElementById('gateCard');
+const quizCard = document.getElementById('quizCard');
+const resultsCard = document.getElementById('resultsCard');
+const gateError = document.getElementById('gateError');
+const answerError = document.getElementById('answerError');
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  const nameVal = document.getElementById('studentName').value.trim();
+  const classVal = document.getElementById('studentClass').value.trim();
+  if (!nameVal || !classVal) {
+    gateError.classList.remove('hidden');
+    return;
+  }
+  gateError.classList.add('hidden');
+  studentName = nameVal;
+  studentClass = classVal;
+  gateCard.classList.add('hidden');
+  quizCard.classList.remove('hidden');
+  document.getElementById('nameTag').textContent = studentName + " - Class " + studentClass;
+  loadQuestion();
+});
+
+function loadQuestion() {
+  const q = flatQuestions[currentIndex];
+  document.getElementById('subtopicLabel').textContent = q.subtopic;
+  document.getElementById('qnum').textContent = "Question " + (currentIndex + 1) + ".";
+  document.getElementById('qtext').textContent = q.text;
+  document.getElementById('progressLabel').textContent = "Question " + (currentIndex + 1) + " of " + flatQuestions.length;
+  document.getElementById('progressBar').style.width = ((currentIndex) / flatQuestions.length * 100) + "%";
+
+  document.getElementById('answerInput').value = "";
+  document.getElementById('answerInput').disabled = false;
+  answerError.classList.add('hidden');
+  document.getElementById('feedback').textContent = "";
+  document.getElementById('feedback').className = "feedback";
+  document.getElementById('hintBox').classList.remove('shown');
+  document.getElementById('hintBox').textContent = "";
+  document.getElementById('solutionBox').classList.remove('shown');
+  document.getElementById('solutionBox').innerHTML = "";
+  document.getElementById('checkBtn').disabled = false;
+  document.getElementById('nextBtn').classList.add('hidden');
+}
+
+document.getElementById('hintBtn').addEventListener('click', () => {
+  const q = flatQuestions[currentIndex];
+  const box = document.getElementById('hintBox');
+  box.textContent = q.hint;
+  box.classList.add('shown');
+});
+
+document.getElementById('solutionBtn').addEventListener('click', () => {
+  const q = flatQuestions[currentIndex];
+  const box = document.getElementById('solutionBox');
+  box.innerHTML = q.solution.map(step => "<p>" + step + "</p>").join("");
+  box.classList.add('shown');
+});
+
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const input = document.getElementById('answerInput');
+  const raw = input.value.trim();
+  if (!raw) {
+    answerError.classList.remove('hidden');
+    return;
+  }
+  answerError.classList.add('hidden');
+
+  const cleaned = raw.replace(/[$,\s]/g, '');
+  const userVal = parseFloat(cleaned);
+  const q = flatQuestions[currentIndex];
+  const feedback = document.getElementById('feedback');
+
+  answered[currentIndex] = true;
+
+  if (!isNaN(userVal) && Math.abs(userVal - q.answer) <= 0.05) {
+    correct[currentIndex] = true;
+    feedback.textContent = "Correct.";
+    feedback.className = "feedback correct";
+  } else {
+    correct[currentIndex] = false;
+    feedback.textContent = "Not quite. Try the hint, or show the worked solution below.";
+    feedback.className = "feedback incorrect";
+  }
+
+  document.getElementById('checkBtn').disabled = true;
+  input.disabled = true;
+  document.getElementById('nextBtn').classList.remove('hidden');
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  currentIndex++;
+  if (currentIndex >= flatQuestions.length) {
+    showResults();
+  } else {
+    loadQuestion();
+  }
+});
+
+function showResults() {
+  quizCard.classList.add('hidden');
+  resultsCard.classList.remove('hidden');
+  document.getElementById('resultsNameTag').textContent = studentName + " - Class " + studentClass;
+
+  const totalCorrect = correct.filter(c => c).length;
+  document.getElementById('finalScore').textContent = "Score: " + totalCorrect + " out of " + flatQuestions.length;
+
+  const summaryBody = document.getElementById('summaryBody');
+  summaryBody.innerHTML = "";
+  let idx = 0;
+  sections.forEach(sec => {
+    let secCorrect = 0;
+    sec.questions.forEach(() => {
+      if (correct[idx]) secCorrect++;
+      idx++;
+    });
+    const row = document.createElement('tr');
+    row.innerHTML = "<td>" + sec.name + "</td><td>" + secCorrect + " out of " + sec.questions.length + "</td>";
+    summaryBody.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
